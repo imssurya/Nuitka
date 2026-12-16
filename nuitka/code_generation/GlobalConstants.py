@@ -260,6 +260,11 @@ def getConstantDefaultPopulation():
         # For exception complaint using __qualname__.
         result.append("__qualname__")
 
+    if python_version >= 0x3F0:
+        for prefix in ("GEN", "CORO", "AGEN"):
+            for state in ("CREATED", "RUNNING", "SUSPENDED", "CLOSED"):
+                result.append("%s_%s" % (prefix, state))
+
     if isWin32Target():
         result.append("fileno")
 
